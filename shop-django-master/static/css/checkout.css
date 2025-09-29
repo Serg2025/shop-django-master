@@ -1,0 +1,127 @@
+.checkout-content {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 40px;
+}
+
+.checkout-form {
+    display: flex;
+    flex-direction: column;
+    width: 350px;
+    gap: 32px;
+
+    div {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+
+        label {
+            color: gray;
+            font-size: 14px;
+            position: relative;
+        }
+
+        label::after {
+            content: "*";
+            position: absolute;
+            color: var(--secondary-color-1);
+        }
+
+        input {
+            outline: 0;
+            border: 0;
+            background-color: var(--secondary-color-2);
+            border-radius: 5px;
+            padding: 10px;
+
+            width: 100%;
+        }
+    }
+
+    .checkout-submit {
+        background-color: var(--button-color-2);
+        color: white;
+        border-radius: 5px;
+        padding: 16px;
+        cursor: pointer;
+    }
+
+    .checkout-submit:hover {
+        background-color: var(--button-hover);
+    }
+}
+
+.checkout-details {
+    display: flex;
+    flex-direction: column;
+    width: 450px;
+    padding: 10px;
+
+    ul {
+        display: flex;
+        flex-direction: column;
+        gap: 32px;
+
+        max-height: 250px;
+        overflow-y: scroll;
+
+        li {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+               padding: 10px;
+
+            div {
+                display: flex;
+                align-items: center;
+                gap: 24px;
+
+                img {
+                    width: 54px;
+                }
+            }
+        }
+    }
+
+    .checkout-cost {
+        display: flex;
+        flex-direction: column;
+        margin-top: 30px;
+
+        p {
+            display: flex;
+            justify-content: space-between;
+            padding: 16px 0;
+
+            border-bottom: 1px solid gainsboro;
+        }
+
+        p:last-child {
+            border: 0;
+        }
+    }
+}
+
+.order-success {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+
+	margin: 50px auto;
+	gap: 10px;
+
+	p {
+		font-size: 45px;
+		font-weight: bold;
+	}
+
+	a {
+		font-size: 20px;
+		color: var(--secondary-color-1);
+	}
+
+	a:hover {
+		color: var(--button-hover);
+	}
+}

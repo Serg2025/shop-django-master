@@ -1,0 +1,13 @@
+{% extends 'products/base.html' %}
+{% load static %}
+
+{% block css %}
+    <link rel="stylesheet" href="{% static 'css/checkout.css' %}">
+{% endblock %}
+
+{% block content %}
+    <div class="order-success">
+        <p>Заказ успешно создан</p>
+        <a href="{% url 'home' %}">Вернуться на главную</a>
+    </div>
+{% endblock %}

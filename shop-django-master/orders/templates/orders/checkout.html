@@ -1,0 +1,62 @@
+{% extends 'products/base.html' %}
+{% load static %}
+
+{% block css %}
+    <link rel="stylesheet" href="{% static 'css/checkout.css' %}">
+{% endblock %}
+
+{% block content %}
+    <div class="checkout-content">
+        <form method="POST" class="checkout-form">
+        {% csrf_token %}
+            <div>
+                <label for="name">First Name</label>
+                <input id="name" name="name" type="text" required>
+            </div>
+           <div>
+                <label for="city">City</label>
+                <input id="city" name="city" type="text" required>
+           </div>
+         <div>
+             <label for="street">Street</label>
+             <input id="street" name="street" type="text" required>
+         </div>
+         <div>
+             <label for="house_number">House Number</label>
+            <input id="house_number" name="house_number" type="text" required>
+         </div>
+         <div>
+             <label for="floor">Floor</label>
+            <input id="floor" name="floor" type="number" required>
+         </div>
+         <div>
+             <label for="phone_number">Phone Number</label>
+            <input id="phone_number" name="phone_number" type="text" required>
+         </div>
+         <div>
+             <label for="email">Email</label>
+            <input id="email" name="email" type="email" required>
+         </div>
+
+        <button type="submit" class="checkout-submit">Place Order</button>
+    </form>
+        <div class="checkout-details">
+                <ul>
+                    {% for item in cart_items %}
+                        <li>
+                            <div>
+                                <img src="{{ item.product.get_image }}" alt="">
+                                <p>{{ item.product.name }}</p>
+                            </div>
+                            <p>${{ item.product.price }}</p>
+                        </li>
+                    {% endfor %}
+                </ul>
+                <div class="checkout-cost">
+                     <p>Subtotal: <span>${{ total_price }}</span></p>
+                     <p>Shipping: <span>Free</span></p>
+                     <p>Total: <span>${{ total_price }}</span></p>
+                </div>
+        </div>
+    </div>
+{% endblock %}
